@@ -1,0 +1,5 @@
+# Structural numbers that are not measurements
+# arXiv identifier of the paper (2401.01482v2)
+2401
+# license version, CC BY 4.0
+4.0

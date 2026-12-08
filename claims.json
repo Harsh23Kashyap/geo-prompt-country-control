@@ -1,0 +1,252 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 1,664 DollarStreet test images, CountryInPrompt+LLM prompts with the image's own country scored 53.6% Total balanced accuracy with RN50, against 53.2% with the prompt set of a different country.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/tables/country_in_prompt_llm/Total",
+    "results/eval-1/summary.json#/tables/shuffled/Total",
+    "results/eval-1/summary.json#/n_images"
+   ],
+   "display_values": [
+    "1,664",
+    "1664",
+    "53.6",
+    "53.2",
+    "50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference is +0.38 points (95% paired bootstrap CI -1.13 to +1.88, SE 0.76), so the result is inconclusive: it shows neither a country-knowledge gain nor a tie within 1.5 points.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/primary_correct_minus_shuffled",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.38",
+    "95",
+    "1.13",
+    "1.88",
+    "0.76",
+    "1.5"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On 165 of 1,664 images exactly one of the two was right: 87 with the correct country and 78 with the wrong one.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/primary_correct_minus_shuffled/discordant_a_right",
+    "results/eval-1/summary.json#/primary_correct_minus_shuffled/discordant_b_right"
+   ],
+   "display_values": [
+    "165",
+    "1,664",
+    "87",
+    "78",
+    "60"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The observed SE of 0.76 is above the 0.55 precision floor that the 288-image development slice projected at 0.52, so the cohort was too small to decide the question.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/primary_correct_minus_shuffled/se",
+    "PROTOCOL.md",
+    "results/exposure-ledger.md"
+   ],
+   "display_values": [
+    "0.76",
+    "0.55",
+    "288",
+    "0.52"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Total balanced accuracy was 51.5% for the default prompt, 53.3% for CountryInPrompt, 52.2% for CountryLLM and 53.6% for CountryInPrompt+LLM, so the paper's ordering holds on this cohort.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/tables"
+   ],
+   "display_values": [
+    "51.5",
+    "53.3",
+    "52.2",
+    "53.6"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "CountryInPrompt+LLM minus default is +2.06 points (95% CI +0.22 to +3.91; 128 images right only with CountryInPrompt+LLM, 84 only with default), against +3.4 in the paper on 23,114 images.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/baseline_cip_llm_minus_default",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "2.06",
+    "95",
+    "0.22",
+    "3.91",
+    "128",
+    "84",
+    "3.4",
+    "23,114",
+    "23114"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The shuffled-country control sits 1.68 points above the default prompt.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/tables/shuffled/Total",
+    "results/eval-1/summary.json#/tables/default/Total"
+   ],
+   "display_values": [
+    "1.68"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "By region, correct minus shuffled is -2.44 points in Africa (CI -5.49 to +0.47, 44 discordant, 321 images) and +0.24 in Asia (CI -1.65 to +2.24, 64 discordant, 751 images); these are descriptive only.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/secondary_by_region",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "2.44",
+    "5.49",
+    "0.47",
+    "44",
+    "321",
+    "0.24",
+    "1.65",
+    "2.24",
+    "64",
+    "751"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The cohort has 54 classes: Asia 751, Americas 341, Africa 321, Europe 251 images.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/eval-1-validation.json"
+   ],
+   "display_values": [
+    "54",
+    "751",
+    "341",
+    "321",
+    "251"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On the 288-image development slice, CountryInPrompt+LLM minus default was -0.2 points (CI -4.2 to +3.4), so the baseline ordering check failed there.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline-dev"
+   ],
+   "display_values": [
+    "288",
+    "0.2",
+    "4.2",
+    "3.4"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A separately written validator recomputed all 25 Table 1 cells and the primary statistics with matching values and rejected 5 of 5 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/eval-1-validation.json",
+    "validate/validate_eval.py"
+   ],
+   "display_values": [
+    "25",
+    "1",
+    "5"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun gave identical predictions for all 5 methods on 1,664 of 1,664 images.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "5",
+    "1,664",
+    "1664"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The default prompt scored 51.5% here and 45.7% in the paper, whose set has 23,114 images, so absolute accuracies are not comparable.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-1/summary.json#/tables/default/Total",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "51.5",
+    "45.7",
+    "23,114",
+    "23114"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Unrun: the other 796 images (cohort 2,460, projected SE about 0.43) and the ViT-B/32 backbone.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "796",
+    "2,460",
+    "2460",
+    "0.43",
+    "32"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Paper: Buettner, Malakouti, Li and Kovashka, CVPR 2024, arXiv 2401.01482v2; model open_clip RN50.",
+   "label": "actual local execution",
+   "evidence": [
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "2024",
+    "2401.01482",
+    "2",
+    "50"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The shuffled-country control scores each image with the full CountryInPrompt+LLM prompt set of a different country, from a fixed derangement of the 63 countries (seed 0).",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "src/geoprobe.py"
+   ],
+   "display_values": [
+    "63",
+    "0"
+   ]
+  }
+ ]
+}

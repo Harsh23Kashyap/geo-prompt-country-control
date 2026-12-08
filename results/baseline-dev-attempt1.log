@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "./scripts/run_baseline_dev.py", line 51, in <module>
+    main()
+  File "./scripts/run_baseline_dev.py", line 27, in main
+    sets = g.prompt_sets(countries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./src/geoprobe.py", line 186, in prompt_sets
+    default = [[f"a photo of {a} {s}."] for a, s in singular]
+                                            ^^^^
+ValueError: not enough values to unpack (expected 2, got 1)

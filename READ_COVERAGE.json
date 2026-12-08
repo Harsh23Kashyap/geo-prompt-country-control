@@ -1,0 +1,112 @@
+{
+ "paper": {
+  "title": "Incorporating Geo-Diverse Knowledge into Prompting for Increased Geographical Robustness in Object Recognition",
+  "version": "arXiv 2401.01482v2",
+  "url": "https://arxiv.org/abs/2401.01482v2",
+  "pdf_sha256": "cfe2e19192e3af1df81d163f1dcce39db3312b4058b6dc497258ebc29df32c8e"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work",
+  "3 Approach (3.1 Geographical Knowledge Probing, 3.2 Regularizing Soft Prompts)",
+  "4 Experimental Setup",
+  "5.1 Zero-shot CLIP Inference with Geo Knowledge",
+  "Table 1",
+  "5.3 Further Analysis (text only)",
+  "6 Conclusion, Limitations and ethical considerations, Future work",
+  "7.1 Zero-Shot Inference (supplement, DollarStreet by country and GeoNet text)"
+ ],
+ "pages_total": 17,
+ "pages_read": 8,
+ "pages_skimmed": 9,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  11
+ ],
+ "pages_skimmed_list": [
+  7,
+  9,
+  10,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "figures_total": 25,
+ "figures_inspected": [
+  "Table 1 (text extraction intact, all 15 rows and 20 columns)",
+  "Figure 1 caption",
+  "Figure 2 caption",
+  "Table 2 (read, not reproduced)",
+  "Figure 4 caption",
+  "Figure 6 caption",
+  "Figure 7 caption"
+ ],
+ "code": {
+  "repo": "https://github.com/krbuettner/geo_knowledge_prompting_proj",
+  "commit": "6b6b51c136b5e70f01c92603e65db99ddf6702c8",
+  "license": "MIT (Copyright (c) 2021 Kaiyang Zhou)",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 56
+   },
+   {
+    "path": "GeoKnowledgePrompting/LICENSE",
+    "lines": 21
+   },
+   {
+    "path": "GeoKnowledgePrompting/trainers/zsclip.py",
+    "lines": 107
+   },
+   {
+    "path": "GeoKnowledgePrompting/datasets/dollarstreet.py (lines 20 to 60 and 300 to 404)",
+    "lines": 146
+   },
+   {
+    "path": "GeoKnowledgePrompting/notebooks/PreprocessDollarStreet.ipynb (code cells)",
+    "lines": 22
+   },
+   {
+    "path": "GeoKnowledgePrompting/requirements.txt",
+    "lines": 3
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "GeoKnowledgePrompting/trainers/geoknowledgeprompting.py, coop.py, cocoop.py, kgcoop.py, prograd.py",
+   "reason": "soft prompt training (Table 2 to 4) is not reproduced"
+  },
+  {
+   "path": "GeoKnowledgePrompting/lpclip/",
+   "reason": "linear probe, not used"
+  },
+  {
+   "path": "GeoKnowledgePrompting/clip/",
+   "reason": "vendored OpenAI CLIP; open_clip from pip is used instead"
+  },
+  {
+   "path": "arXiv source bundle",
+   "reason": "download truncated at 29 MB of a 2.9 GB uncompressed bundle; PDF used instead"
+  }
+ ],
+ "open_questions": [
+  "Zero-shot descriptor scoring (Eq. 1 and 2) has no standalone script in the repo; reimplement from the equations (mean of CLIP logits over a class's descriptors). Whether the logit scale or the image preprocessing differ from the authors' run is unknown.",
+  "Dollar Street license: iamshnoo/dollarstreet mirror declares cc-by-4.0, nlphuji/dollar_street_test declares none, and the Kaggle page needs a login. Confirm from a public MLCommons page before release.",
+  "The paper evaluates 23,114 filtered images; only the 3,616-image public test subset (2,748 single-label in the 95 classes) is used here, so absolute numbers will differ.",
+  "CountryInPrompt for multi-country continents: the paper prompts with each image's own country; this is assumed for all three country variants.",
+  "Released descriptor pickles are decoded with an opcode-level reader (no GLOBAL/REDUCE opcodes present); the orchestrator should confirm this counts as compliant with the pickle rule.",
+  "The GeneralLLM baseline descriptors are not in the repo, so that row of Table 1 cannot be replayed."
+ ]
+}

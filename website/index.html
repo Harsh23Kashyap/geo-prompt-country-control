@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does the right country matter in country-aware CLIP prompts?</title>
+  <meta name="description" content="A check of whether CLIP prompts that name a country need the image's own country, on 1,664 Dollar Street images.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of a CVPR 2024 paper on geo-diverse prompting</p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="q">
+      <div class="first-text">
+        <h1 id="q">Does the right country matter in country-aware CLIP prompts?</h1>
+        <p class="lede">The paper showed that adding country knowledge to CLIP prompts raises zero-shot accuracy on household photos from around the world. We asked whether the gain needs the image's own country, or whether any country's prompts help as much.</p>
+        <h2 class="small-h">Our result on 1,664 Dollar Street images, RN50</h2>
+        <p class="finding">Prompts with the image's own country scored <span class="fig">53.6%</span> Total balanced accuracy; the same prompt set for a different country scored <span class="fig">53.2%</span>. The difference is <span class="fig">+0.38</span> points (95% CI <span class="fig">-1.13</span> to <span class="fig">+1.88</span>), so the result is inconclusive: neither a gain nor a tie within <span class="fig">1.5</span> points.</p>
+        <p>On 165 of 1,664 images exactly one of the two was right: 87 with the image's own country, 78 with the swapped one.</p>
+        <p><a class="action" href="#bench">Open the image bench</a></p>
+      </div>
+      <aside class="first-case" aria-labelledby="saved-h">
+        <h2 id="saved-h" class="small-h">One saved image</h2>
+        <div id="saved-case"><p class="muted">The saved image appears once the results load.</p></div>
+      </aside>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the image bench and the chart are not shown. The text on this page does not depend on them.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <div class="halves">
+      <section aria-labelledby="paper-h" class="half">
+        <h2 id="paper-h">The paper: country knowledge in CLIP prompts, 23,114 Dollar Street images</h2>
+        <p>Buettner, Malakouti, Li and Kovashka (CVPR 2024, arXiv 2401.01482v2) asked whether CLIP recognises everyday objects worse in some regions and whether prompts can fix that without new training. They compared a default prompt ("a photo of a stove") with three country-aware prompt sets: the country named in the prompt (CountryInPrompt), object descriptions written by a language model for that country (CountryLLM), and both together (CountryInPrompt+LLM).</p>
+        <p>In their Table 1 each country-aware set beats the default, and CountryInPrompt+LLM beats the default by 3.4 points on Total balanced accuracy.</p>
+        <h3>What we reproduced, on our 1,664-image cohort</h3>
+        <p>The ordering holds: default 51.5%, CountryInPrompt 53.3%, CountryLLM 52.2%, CountryInPrompt+LLM 53.6%. CountryInPrompt+LLM minus default is +2.06 points (95% CI +0.22 to +3.91), against the paper's 3.4. Absolute accuracies are not comparable: our default scored 51.5% and the paper's 45.7%, on a different set of images.</p>
+      </section>
+      <section aria-labelledby="ours-h" class="half">
+        <h2 id="ours-h">Our study: own country versus a swapped country, RN50, 1,664 images</h2>
+        <p>The paper's prompts always name the image's own country. That leaves open whether the gain comes from knowing the country or from longer, richer prompts. Our control scores each image with the full CountryInPrompt+LLM prompt set of a different country, taken from a fixed derangement of the 63 countries (seed 0).</p>
+        <p>The swapped-country control scored 53.2%, which is 1.68 points above the default prompt and 0.38 points below the own-country prompts. The interval runs from -1.13 to +1.88, so this cohort cannot tell a real country effect from none.</p>
+        <p>The cohort was also too small: the observed standard error was 0.76 points, above the 0.55 floor that the 288-image development slice had projected at 0.52.</p>
+        <h3>By region, own country minus swapped, descriptive only</h3>
+        <ul class="plain">
+          <li>Africa, 321 images: -2.44 points (CI -5.49 to +0.47, 44 images where the two disagree)</li>
+          <li>Asia, 751 images: +0.24 points (CI -1.65 to +2.24, 64 images where the two disagree)</li>
+        </ul>
+      </section>
+    </div>
+
+    <div id="app" hidden>
+      <section id="bench" aria-labelledby="bench-h" class="bench">
+        <h2 id="bench-h">Image bench: the 165 images where own-country and swapped-country prompts disagree</h2>
+        <p class="muted">Each image is a Dollar Street household photo from the 1,664-image cohort. Pick one to see the class each of the five prompt sets predicted. Add images to a note and export it with its provenance.</p>
+        <div class="filters" role="group" aria-label="Filters">
+          <label>Region
+            <select id="f-region">
+              <option value="">All regions</option>
+              <option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option>
+            </select>
+          </label>
+          <label>Which prompt was right
+            <select id="f-side">
+              <option value="">Either</option>
+              <option value="correct">Only the own country</option>
+              <option value="swapped">Only the swapped one</option>
+            </select>
+          </label>
+        </div>
+        <div class="bench-grid">
+          <div class="list-col">
+            <p id="list-count" class="muted" aria-live="polite"></p>
+            <ul id="case-list" class="case-list scroll-region" aria-label="Images"></ul>
+            <div class="play-row">
+              <button id="play" type="button">Step through the list</button>
+              <button id="pause" type="button" hidden>Pause</button>
+              <span id="playstate" class="muted">paused</span>
+            </div>
+          </div>
+          <div class="detail-col">
+            <div id="case-detail" aria-live="polite"></div>
+            <div class="note-row">
+              <button id="add-note" type="button">Add this image to the note</button>
+              <button id="export" type="button" disabled>Export note</button>
+              <p id="note-state" class="muted">The note is empty. Add at least one image to export.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chart-h" class="chart-sec">
+        <h2 id="chart-h">Total balanced accuracy by prompt set, RN50, 1,664 images</h2>
+        <div id="chart" role="figure" aria-label="Dot chart of Total balanced accuracy for five prompt sets"></div>
+        <p class="muted">Each dot is one prompt set scored on the same images. The violet dot is the own-country prompt set; the open dot is the same set with a swapped country.</p>
+      </section>
+    </div>
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">Details</h2>
+      <details>
+        <summary>What the application does</summary>
+        <p>The image bench lists the 165 cohort images where exactly one of the own-country and swapped-country prompt sets predicted the right class. For each it shows the region, the image's country, the swapped country the control used, the true class and the class each of the five prompt sets predicted. You can add images to a note and export it as JSON with the data's sha256 and the claim ids it rests on. The checker in tools/check_export.py accepts an export only if every image and prediction in it matches the shipped data.</p>
+      </details>
+      <details>
+        <summary>Methods in plain terms</summary>
+        <p>Model: open_clip RN50, zero-shot, no training. Metric: top-1 balanced accuracy, the mean over classes of the share of each class's images predicted right, as in the paper. The cohort is 1,664 single-label test images in 54 classes (Asia 751, Americas 341, Africa 321, Europe 251), chosen by a hash rule fixed before any image was scored. The interval is a 95% paired bootstrap that resamples images within each class. The protocol set a 1.5-point tie margin and a floor of 60 disagreeing images before the run.</p>
+        <p>The paper's Eq. 2 scoring has no released code, so it was reimplemented from the text. Only the released CountryInPrompt+LLM descriptors were used.</p>
+      </details>
+      <details>
+        <summary>Limits</summary>
+        <ul>
+          <li>One backbone (RN50). ViT-B/32, the paper's second backbone, is unrun.</li>
+          <li>The remaining 796 images, which would bring the cohort to 2,460 and the projected standard error to about 0.43, are unrun.</li>
+          <li>One fixed derangement (seed 0) of the 63 countries. A different swap could give a different gap.</li>
+          <li>On the 288-image development slice, CountryInPrompt+LLM minus default was -0.2 points (CI -4.2 to +3.4), so the baseline ordering failed there before it held on the cohort.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Evidence and checks</summary>
+        <ul>
+          <li>A validator written apart from the scoring code recomputed all 25 Table 1 cells and the primary statistics with matching values, and rejected 5 of 5 planted corruptions.</li>
+          <li>A clean rerun gave identical predictions for all 5 prompt sets on 1,664 of 1,664 images.</li>
+          <li>The validator does not check the swap map or the raw CLIP scores, because the outputs keep only the predicted class. The swapped country on the bench comes from the same sealed code that ran the control.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Buettner, Malakouti, Li and Kovashka, "Incorporating Geo-Diverse Knowledge into Prompting for Increased Geographical Robustness in Object Recognition", CVPR 2024, <a href="https://arxiv.org/abs/2401.01482v2">arXiv 2401.01482v2</a>.</li>
+          <li>Images and country metadata: Dollar Street by Gapminder, CC BY 4.0. The bench shows image ids, countries and classes only, no household names and no photos.</li>
+          <li>Design checklist: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Incorporating Geo-Diverse Knowledge into Prompting for Increased Geographical Robustness in Object Recognition"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

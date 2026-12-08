@@ -1,0 +1,91 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "geoknowledge-prompts-bench"
+  ],
+  "steps": [
+    {
+      "name": "filter to swapped-country wins",
+      "actions": [
+        {
+          "select": [
+            "#f-side",
+            "swapped"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#list-count",
+            "78 images match"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pick an image and add it to the note",
+      "actions": [
+        {
+          "click": "#case-list li:first-child button"
+        },
+        {
+          "click": "#add-note"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#note-state",
+            "1 image in the note"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open methods",
+      "actions": [
+        {
+          "click": "details:nth-of-type(2) summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "details:nth-of-type(2) p"
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "before": [
+      {
+        "click": "#add-note"
+      }
+    ],
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "minTabStops": 6,
+  "colorSchemes": [
+    "dark"
+  ]
+}

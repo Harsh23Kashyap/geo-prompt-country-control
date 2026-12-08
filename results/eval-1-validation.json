@@ -1,0 +1,240 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval-1/predictions.jsonl": "ccdeadc661d171cc8c6b5b5e8bdff86c3b88bcbcef4e0bc6a3da581bb5c0fce1",
+  "results/eval-1/summary.json": "3b1fa26e799b8415e4f946060180fe485d3980def77832298065b362d6424ff1",
+  "PROTOCOL.md": "21dd5b23ef84b4706db6ecca7842ba503e4f1c15188db9d94832ad086c44ac1a",
+  "private/upstream/dollar_street_test.csv": "02bf5ee4329966a94f1b94de858cd69393f39fc6899d0de225b92a7459b680c5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "csv sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "02bf5ee4329966a94f1b94de858cd69393f39fc6899d0de225b92a7459b680c5"
+  },
+  {
+   "name": "sealed files unchanged",
+   "ok": true,
+   "detail": "6 of 6 match"
+  },
+  {
+   "name": "row count",
+   "ok": true,
+   "detail": "1664 rows, summary 1664, protocol 1664"
+  },
+  {
+   "name": "no duplicate ids",
+   "ok": true,
+   "detail": "1664 unique of 1664"
+  },
+  {
+   "name": "membership equals cohort rule",
+   "ok": true,
+   "detail": "0 extra, 0 missing"
+  },
+  {
+   "name": "order equals csv order",
+   "ok": true,
+   "detail": "row order must follow the csv"
+  },
+  {
+   "name": "no dev-slice or residue 7-9 ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labels match class mapping",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "regions match csv",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "region counts match protocol",
+   "ok": true,
+   "detail": "{'as': 751, 'am': 341, 'af': 321, 'eu': 251}"
+  },
+  {
+   "name": "class count matches protocol",
+   "ok": true,
+   "detail": "54 classes"
+  },
+  {
+   "name": "predictions in 0..94",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Table 1 balanced accuracies (5 methods x 5 cells)",
+   "ok": true,
+   "detail": "max abs diff 0.00e+00"
+  },
+  {
+   "name": "primary_correct_minus_shuffled: point difference",
+   "ok": true,
+   "detail": "0.003799 vs 0.003799"
+  },
+  {
+   "name": "primary_correct_minus_shuffled: discordant counts",
+   "ok": true,
+   "detail": "87/78 vs 87/78"
+  },
+  {
+   "name": "primary_correct_minus_shuffled: CI and SE within 0.003",
+   "ok": true,
+   "detail": "ci [-0.0113, 0.0188] se 0.0076 vs ci [-0.0113, 0.0188] se 0.0076"
+  },
+  {
+   "name": "baseline_cip_llm_minus_default: point difference",
+   "ok": true,
+   "detail": "0.020615 vs 0.020615"
+  },
+  {
+   "name": "baseline_cip_llm_minus_default: discordant counts",
+   "ok": true,
+   "detail": "128/84 vs 128/84"
+  },
+  {
+   "name": "baseline_cip_llm_minus_default: CI and SE within 0.003",
+   "ok": true,
+   "detail": "ci [0.0022, 0.0391] se 0.0095 vs ci [0.0022, 0.0391] se 0.0095"
+  },
+  {
+   "name": "Africa: point difference",
+   "ok": true,
+   "detail": "-0.024360 vs -0.024360"
+  },
+  {
+   "name": "Africa: discordant counts",
+   "ok": true,
+   "detail": "23/21 vs 23/21"
+  },
+  {
+   "name": "Africa: CI and SE within 0.003",
+   "ok": true,
+   "detail": "ci [-0.0549, 0.0047] se 0.0153 vs ci [-0.0549, 0.0047] se 0.0153"
+  },
+  {
+   "name": "Asia: point difference",
+   "ok": true,
+   "detail": "0.002428 vs 0.002428"
+  },
+  {
+   "name": "Asia: discordant counts",
+   "ok": true,
+   "detail": "30/34 vs 30/34"
+  },
+  {
+   "name": "Asia: CI and SE within 0.003",
+   "ok": true,
+   "detail": "ci [-0.0165, 0.0224] se 0.0099 vs ci [-0.0165, 0.0224] se 0.0099"
+  },
+  {
+   "name": "discordant floor",
+   "ok": true,
+   "detail": "165 discordant, floor 60"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two prediction rows",
+   "rejected": true,
+   "failed_checks": [
+    "order equals csv order",
+    "Africa: CI and SE within 0.003"
+   ]
+  },
+  {
+   "name": "reported primary score changed by 0.1 points",
+   "rejected": true,
+   "failed_checks": [
+    "primary_correct_minus_shuffled: point difference",
+    "Africa: CI and SE within 0.003"
+   ]
+  },
+  {
+   "name": "membership change: one cohort image dropped",
+   "rejected": true,
+   "failed_checks": [
+    "row count",
+    "membership equals cohort rule",
+    "order equals csv order",
+    "region counts match protocol"
+   ]
+  },
+  {
+   "name": "label flip on one image",
+   "rejected": true,
+   "failed_checks": [
+    "labels match class mapping",
+    "Table 1 balanced accuracies (5 methods x 5 cells)",
+    "primary_correct_minus_shuffled: point difference",
+    "baseline_cip_llm_minus_default: point difference"
+   ]
+  },
+  {
+   "name": "one shuffled-control prediction changed",
+   "rejected": true,
+   "failed_checks": [
+    "Table 1 balanced accuracies (5 methods x 5 cells)",
+    "primary_correct_minus_shuffled: point difference",
+    "primary_correct_minus_shuffled: discordant counts",
+    "Africa: CI and SE within 0.003"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.003798534073691795,
+  "primary": {
+   "diff": 0.003798534073691795,
+   "ci95": [
+    -0.011276386255558723,
+    0.018795488540996514
+   ],
+   "se": 0.007584918194009523,
+   "discordant_a_right": 87,
+   "discordant_b_right": 78
+  },
+  "baseline_cip_llm_minus_default": {
+   "diff": 0.020614859570866395,
+   "ci95": [
+    0.00223250520477929,
+    0.0391441613464865
+   ],
+   "se": 0.009459750291663353,
+   "discordant_a_right": 128,
+   "discordant_b_right": 84
+  },
+  "secondary_by_region": {
+   "Africa": {
+    "diff": -0.024360060229625446,
+    "ci95": [
+     -0.054927163717924644,
+     0.004712556465273867
+    ],
+    "se": 0.015272259814744633,
+    "discordant_a_right": 23,
+    "discordant_b_right": 21
+   },
+   "Asia": {
+    "diff": 0.002427780251338385,
+    "ci95": [
+     -0.016511761939257866,
+     0.022440779175411454
+    ],
+    "se": 0.009910160477805933,
+    "discordant_a_right": 30,
+    "discordant_b_right": 34
+   }
+  },
+  "verdict": "inconclusive"
+ },
+ "not_checked": [
+  "derangement map (country per image is not in the outputs; covered by the sealed unit tests)",
+  "image pixels and CLIP scores (outputs hold argmax predictions only)"
+ ]
+}

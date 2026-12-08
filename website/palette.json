@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "light text on page", "fg": "#24211c", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light text on card", "fg": "#24211c", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light secondary on page", "fg": "#5c564b", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light secondary on card", "fg": "#5c564b", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light accent on page", "fg": "#6b4fa0", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light accent on card", "fg": "#6b4fa0", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light wrong mark on card", "fg": "#8f3a2a", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light control border on card", "fg": "#857c6c", "bg": "#fffdf8", "kind": "ui"},
+ {"name": "dark text on page", "fg": "#ece7dc", "bg": "#1c1a17", "kind": "text"},
+ {"name": "dark text on card", "fg": "#ece7dc", "bg": "#26231f", "kind": "text"},
+ {"name": "dark secondary on page", "fg": "#b8b0a1", "bg": "#1c1a17", "kind": "text"},
+ {"name": "dark secondary on card", "fg": "#b8b0a1", "bg": "#26231f", "kind": "text"},
+ {"name": "dark accent on page", "fg": "#bda8e6", "bg": "#1c1a17", "kind": "text"},
+ {"name": "dark accent on card", "fg": "#bda8e6", "bg": "#26231f", "kind": "text"},
+ {"name": "dark wrong mark on card", "fg": "#e0957f", "bg": "#26231f", "kind": "text"},
+ {"name": "dark control border on card", "fg": "#8a8274", "bg": "#26231f", "kind": "ui"}
+]}

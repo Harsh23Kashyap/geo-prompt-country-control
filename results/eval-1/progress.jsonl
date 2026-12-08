@@ -1,0 +1,7 @@
+{"step": "fetch", "fetched": 1664, "seconds": 2140.9}
+{"step": "image_features", "n": 1664, "seconds": 2256.2}
+{"step": "default", "seconds": 2279.7}
+{"step": "country_in_prompt", "seconds": 2303.7}
+{"step": "country_llm", "seconds": 2466.8}
+{"step": "country_in_prompt_llm", "seconds": 2623.7}
+{"step": "shuffled", "seconds": 2781.0}

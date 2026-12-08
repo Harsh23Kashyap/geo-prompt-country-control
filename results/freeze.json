@@ -1,0 +1,12 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T21:35:17+0530",
+ "files": {
+  "PROTOCOL.md": "21dd5b23ef84b4706db6ecca7842ba503e4f1c15188db9d94832ad086c44ac1a",
+  "environment/pyproject.toml": "d2638e50e32112e16b10034693a0354ad851bf76b12d6c8b7fd0ea6c65fd93a7",
+  "environment/uv.lock": "0e6934f8f665e5641a25d0da912fe336f82090963fe09c05c42ae22f793ede84",
+  "scripts/run_eval.py": "5a40afe506c4482a36375487d9a70f2a050f3227bcc7a74631f701d1a5cd0990",
+  "src/geoprobe.py": "5bb5456b8919851731fde59cf58834afe786fd11d37402dfcd7d03d6aa712e4b",
+  "tests/test_geoprobe.py": "77d3167c7c35747a2baf22a39d844093c2a44449aa78848d4e1773a3781b4f99"
+ }
+}

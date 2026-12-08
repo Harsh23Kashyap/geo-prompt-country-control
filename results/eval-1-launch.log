@@ -1,0 +1,19 @@
+{
+ "ran": true,
+ "command": "./environment/.venv/bin/python ./scripts/run_eval.py --run-name eval-1",
+ "started": "2026-12-05T21:37:11+05:30",
+ "finished": "2026-12-05T22:23:53+05:30",
+ "exit_code": 0,
+ "timed_out": false,
+ "outputs": [
+  "results/eval-1/summary.json",
+  "results/eval-1/predictions.jsonl",
+  "results/eval-1/progress.jsonl",
+  "results/receipts/eval-1.json.gz"
+ ],
+ "receipts": 1
+}
+STDOUT tail: {"diff": 0.003798534073691795, "ci95": [-0.011276386255558723, 0.018795488540996514], "se": 0.007584918194009523, "discordant_a_right": 87, "discordant_b_right": 78}
+
+STDERR tail: 
+exit 0

@@ -1,0 +1,2662 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 1,664 DollarStreet test images, CountryInPrompt+LLM prompts with the image's own country scored 53.6% Total balanced accuracy with RN50, against 53.2% with the prompt set of a different country.",
+   "display_values": [
+    "1,664",
+    "1664",
+    "53.6",
+    "53.2",
+    "50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference is +0.38 points (95% paired bootstrap CI -1.13 to +1.88, SE 0.76), so the result is inconclusive: it shows neither a country-knowledge gain nor a tie within 1.5 points.",
+   "display_values": [
+    "0.38",
+    "95",
+    "1.13",
+    "1.88",
+    "0.76",
+    "1.5"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On 165 of 1,664 images exactly one of the two was right: 87 with the correct country and 78 with the wrong one.",
+   "display_values": [
+    "165",
+    "1,664",
+    "87",
+    "78",
+    "60"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The observed SE of 0.76 is above the 0.55 precision floor that the 288-image development slice projected at 0.52, so the cohort was too small to decide the question.",
+   "display_values": [
+    "0.76",
+    "0.55",
+    "288",
+    "0.52"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Total balanced accuracy was 51.5% for the default prompt, 53.3% for CountryInPrompt, 52.2% for CountryLLM and 53.6% for CountryInPrompt+LLM, so the paper's ordering holds on this cohort.",
+   "display_values": [
+    "51.5",
+    "53.3",
+    "52.2",
+    "53.6"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "CountryInPrompt+LLM minus default is +2.06 points (95% CI +0.22 to +3.91; 128 images right only with CountryInPrompt+LLM, 84 only with default), against +3.4 in the paper on 23,114 images.",
+   "display_values": [
+    "2.06",
+    "95",
+    "0.22",
+    "3.91",
+    "128",
+    "84",
+    "3.4",
+    "23,114",
+    "23114"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The shuffled-country control sits 1.68 points above the default prompt.",
+   "display_values": [
+    "1.68"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "By region, correct minus shuffled is -2.44 points in Africa (CI -5.49 to +0.47, 44 discordant, 321 images) and +0.24 in Asia (CI -1.65 to +2.24, 64 discordant, 751 images); these are descriptive only.",
+   "display_values": [
+    "2.44",
+    "5.49",
+    "0.47",
+    "44",
+    "321",
+    "0.24",
+    "1.65",
+    "2.24",
+    "64",
+    "751"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The cohort has 54 classes: Asia 751, Americas 341, Africa 321, Europe 251 images.",
+   "display_values": [
+    "54",
+    "751",
+    "341",
+    "321",
+    "251"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On the 288-image development slice, CountryInPrompt+LLM minus default was -0.2 points (CI -4.2 to +3.4), so the baseline ordering check failed there.",
+   "display_values": [
+    "288",
+    "0.2",
+    "4.2",
+    "3.4"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A separately written validator recomputed all 25 Table 1 cells and the primary statistics with matching values and rejected 5 of 5 planted corruptions.",
+   "display_values": [
+    "25",
+    "1",
+    "5"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun gave identical predictions for all 5 methods on 1,664 of 1,664 images.",
+   "display_values": [
+    "5",
+    "1,664",
+    "1664"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The default prompt scored 51.5% here and 45.7% in the paper, whose set has 23,114 images, so absolute accuracies are not comparable.",
+   "display_values": [
+    "51.5",
+    "45.7",
+    "23,114",
+    "23114"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Unrun: the other 796 images (cohort 2,460, projected SE about 0.43) and the ViT-B/32 backbone.",
+   "display_values": [
+    "796",
+    "2,460",
+    "2460",
+    "0.43",
+    "32"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Paper: Buettner, Malakouti, Li and Kovashka, CVPR 2024, arXiv 2401.01482v2; model open_clip RN50.",
+   "display_values": [
+    "2024",
+    "2401.01482",
+    "2",
+    "50"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The shuffled-country control scores each image with the full CountryInPrompt+LLM prompt set of a different country, from a fixed derangement of the 63 countries (seed 0).",
+   "display_values": [
+    "63",
+    "0"
+   ]
+  }
+ ],
+ "totals": {
+  "default": 51.5,
+  "country_in_prompt": 53.3,
+  "country_llm": 52.2,
+  "country_in_prompt_llm": 53.6,
+  "shuffled": 53.2
+ },
+ "n_images": 1664,
+ "cases": [
+  {
+   "id": "5ec4fa87f0611d7ddd74206e",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "cooking pots",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5d4bee7dcf0b3a0f3f3517be",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "cooking pots",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "stoves/hobs"
+   }
+  },
+  {
+   "id": "5d4bedcecf0b3a0f3f3504ba",
+   "region": "Asia",
+   "country": "Thailand",
+   "swapped_country": "Iran",
+   "label": "roofs",
+   "right_side": "correct",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "dish racks",
+    "country_llm": "mosquito protections",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "teeth"
+   }
+  },
+  {
+   "id": "5d4bf167cf0b3a0f3f356752",
+   "region": "Asia",
+   "country": "Indonesia",
+   "swapped_country": "Philippines",
+   "label": "tables with food",
+   "right_side": "swapped",
+   "pred": {
+    "default": "snacks",
+    "country_in_prompt": "snacks",
+    "country_llm": "snacks",
+    "country_in_prompt_llm": "snacks",
+    "shuffled": "tables with food"
+   }
+  },
+  {
+   "id": "5d4bf3e7cf0b3a0f3f35abe2",
+   "region": "Americas",
+   "country": "Bolivia",
+   "swapped_country": "Vietnam",
+   "label": "trash/waste",
+   "right_side": "swapped",
+   "pred": {
+    "default": "waste dumps",
+    "country_in_prompt": "trash/waste",
+    "country_llm": "waste dumps",
+    "country_in_prompt_llm": "waste dumps",
+    "shuffled": "trash/waste"
+   }
+  },
+  {
+   "id": "5d4be28bcf0b3a0f3f33ce6d",
+   "region": "Africa",
+   "country": "South Africa",
+   "swapped_country": "Kenya",
+   "label": "jewelry",
+   "right_side": "correct",
+   "pred": {
+    "default": "glasses/lenses",
+    "country_in_prompt": "glasses/lenses",
+    "country_llm": "trash/waste",
+    "country_in_prompt_llm": "jewelry",
+    "shuffled": "glasses/lenses"
+   }
+  },
+  {
+   "id": "5d4beff2cf0b3a0f3f3541bc",
+   "region": "Africa",
+   "country": "Malawi",
+   "swapped_country": "Liberia",
+   "label": "dish washing brushes/clothes",
+   "right_side": "correct",
+   "pred": {
+    "default": "wheelbarrows",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "wheelbarrows",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "cleaning equipment"
+   }
+  },
+  {
+   "id": "5d4beff1cf0b3a0f3f35418e",
+   "region": "Africa",
+   "country": "Malawi",
+   "swapped_country": "Liberia",
+   "label": "soap for hands and body",
+   "right_side": "swapped",
+   "pred": {
+    "default": "soap for hands and body",
+    "country_in_prompt": "soap for hands and body",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "toys",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5d4bf289cf0b3a0f3f3586be",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "beds",
+   "right_side": "correct",
+   "pred": {
+    "default": "beds",
+    "country_in_prompt": "homes",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "beds",
+    "shuffled": "diapers (or baby-pants)"
+   }
+  },
+  {
+   "id": "5d4be12ecf0b3a0f3f33a9a3",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "bowls/plates",
+   "right_side": "swapped",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "snacks",
+    "country_in_prompt_llm": "snacks",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4bdee3cf0b3a0f3f336c21",
+   "region": "Africa",
+   "country": "Cameroon",
+   "swapped_country": "Tunisia",
+   "label": "salt",
+   "right_side": "correct",
+   "pred": {
+    "default": "salt",
+    "country_in_prompt": "salt",
+    "country_llm": "salt",
+    "country_in_prompt_llm": "salt",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "5d4bec5bcf0b3a0f3f34dcec",
+   "region": "Americas",
+   "country": "Bolivia",
+   "swapped_country": "Vietnam",
+   "label": "frontdoor locks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor keys",
+    "country_llm": "frontdoor keys",
+    "country_in_prompt_llm": "frontdoor keys",
+    "shuffled": "frontdoor locks"
+   }
+  },
+  {
+   "id": "5d4bf28ccf0b3a0f3f358730",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "computers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "computers",
+    "country_in_prompt": "computers",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "soap for hands and body",
+    "shuffled": "computers"
+   }
+  },
+  {
+   "id": "5d4be9afcf0b3a0f3f34915a",
+   "region": "Asia",
+   "country": "Jordan",
+   "swapped_country": "Bangladesh",
+   "label": "bowls/plates",
+   "right_side": "swapped",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "snacks",
+    "country_in_prompt_llm": "snacks",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4bef62cf0b3a0f3f35326c",
+   "region": "Asia",
+   "country": "Nepal",
+   "swapped_country": "Jordan",
+   "label": "dish washing soap",
+   "right_side": "correct",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "bowls/plates",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4bece4cf0b3a0f3f34ea32",
+   "region": "Africa",
+   "country": "Zimbabwe",
+   "swapped_country": "Kazakhstan",
+   "label": "tools",
+   "right_side": "correct",
+   "pred": {
+    "default": "instruments",
+    "country_in_prompt": "toothbrushes",
+    "country_llm": "tools",
+    "country_in_prompt_llm": "tools",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4bf060cf0b3a0f3f354d0e",
+   "region": "Asia",
+   "country": "Kyrgyzstan",
+   "swapped_country": "South Korea",
+   "label": "showers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "toilets",
+    "country_llm": "toilets",
+    "country_in_prompt_llm": "toilets",
+    "shuffled": "showers"
+   }
+  },
+  {
+   "id": "5d4bf2c9cf0b3a0f3f358e7e",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "salt",
+   "right_side": "swapped",
+   "pred": {
+    "default": "salt",
+    "country_in_prompt": "soap for hands and body",
+    "country_llm": "soap for hands and body",
+    "country_in_prompt_llm": "soap for hands and body",
+    "shuffled": "salt"
+   }
+  },
+  {
+   "id": "5d4bdfa5cf0b3a0f3f337fb9",
+   "region": "Americas",
+   "country": "Peru",
+   "swapped_country": "Sweden",
+   "label": "medication",
+   "right_side": "correct",
+   "pred": {
+    "default": "cleaning equipment",
+    "country_in_prompt": "medication",
+    "country_llm": "cleaning equipment",
+    "country_in_prompt_llm": "medication",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "5d4bdfa0cf0b3a0f3f337f41",
+   "region": "Americas",
+   "country": "Peru",
+   "swapped_country": "Sweden",
+   "label": "frontdoor locks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor keys",
+    "country_llm": "frontdoor locks",
+    "country_in_prompt_llm": "frontdoor keys",
+    "shuffled": "frontdoor locks"
+   }
+  },
+  {
+   "id": "5d4bf28acf0b3a0f3f3586de",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "tables with food",
+   "right_side": "swapped",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "meat/fish",
+    "country_in_prompt_llm": "meat/fish",
+    "shuffled": "tables with food"
+   }
+  },
+  {
+   "id": "5d4bed50cf0b3a0f3f34f624",
+   "region": "Africa",
+   "country": "Tunisia",
+   "swapped_country": "Cambodia",
+   "label": "kitchen sinks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "kitchen sinks",
+    "country_in_prompt": "dish washing soap",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "kitchen sinks"
+   }
+  },
+  {
+   "id": "5d4be257cf0b3a0f3f33c8cb",
+   "region": "Africa",
+   "country": "Kenya",
+   "swapped_country": "United States",
+   "label": "dish washing brushes/clothes",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "spices",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "cleaning equipment"
+   }
+  },
+  {
+   "id": "5d4be18bcf0b3a0f3f33b36d",
+   "region": "Asia",
+   "country": "Sri Lanka",
+   "swapped_country": "United Kingdom",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "armchairs",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "armchairs",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5ec4f75bf0611d7ddd74055a",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "bikes",
+   "right_side": "correct",
+   "pred": {
+    "default": "bikes",
+    "country_in_prompt": "mopeds/motorcycles",
+    "country_llm": "bikes",
+    "country_in_prompt_llm": "bikes",
+    "shuffled": "mopeds/motorcycles"
+   }
+  },
+  {
+   "id": "5d4bf315cf0b3a0f3f35975a",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "toilets",
+   "right_side": "swapped",
+   "pred": {
+    "default": "toilets",
+    "country_in_prompt": "toilets",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "kitchen sinks",
+    "shuffled": "toilets"
+   }
+  },
+  {
+   "id": "5d4bf2d9cf0b3a0f3f359050",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "dish washing brushes/clothes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "grains",
+    "country_in_prompt": "hair brushes/combs",
+    "country_llm": "dish washing brushes/clothes",
+    "country_in_prompt_llm": "hair brushes/combs",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5d4be545cf0b3a0f3f3419f0",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "dish washing soap",
+   "right_side": "swapped",
+   "pred": {
+    "default": "washing detergent",
+    "country_in_prompt": "washing detergent",
+    "country_llm": "washing detergent",
+    "country_in_prompt_llm": "washing detergent",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "6057bb7aa1ce964ba1cfb2b8",
+   "region": "Europe",
+   "country": "Denmark",
+   "swapped_country": "Palestine",
+   "label": "cooking utensils",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking utensils",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking utensils",
+    "country_in_prompt_llm": "cooking utensils",
+    "shuffled": "tools"
+   }
+  },
+  {
+   "id": "5d4be061cf0b3a0f3f339204",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "wardrobes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "front doors",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "wardrobes",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "wardrobes"
+   }
+  },
+  {
+   "id": "5d4bf345cf0b3a0f3f359c8e",
+   "region": "Africa",
+   "country": "Burundi",
+   "swapped_country": "Pakistan",
+   "label": "paper",
+   "right_side": "swapped",
+   "pred": {
+    "default": "books",
+    "country_in_prompt": "books",
+    "country_llm": "paper",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "paper"
+   }
+  },
+  {
+   "id": "5d4bef78cf0b3a0f3f3534ea",
+   "region": "Asia",
+   "country": "Nepal",
+   "swapped_country": "Jordan",
+   "label": "tables with food",
+   "right_side": "swapped",
+   "pred": {
+    "default": "tables with food",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "tables with food",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "tables with food"
+   }
+  },
+  {
+   "id": "5d4bf1e7cf0b3a0f3f35752c",
+   "region": "Americas",
+   "country": "Haiti",
+   "swapped_country": "Indonesia",
+   "label": "medication",
+   "right_side": "correct",
+   "pred": {
+    "default": "medication",
+    "country_in_prompt": "medication",
+    "country_llm": "medication",
+    "country_in_prompt_llm": "medication",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5d4bebeecf0b3a0f3f34d249",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "wardrobes",
+   "right_side": "correct",
+   "pred": {
+    "default": "wardrobes",
+    "country_in_prompt": "wardrobes",
+    "country_llm": "wardrobes",
+    "country_in_prompt_llm": "wardrobes",
+    "shuffled": "music equipment"
+   }
+  },
+  {
+   "id": "5d4be64acf0b3a0f3f34367d",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "bowls/plates",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "bowls/plates",
+    "shuffled": "tables with food"
+   }
+  },
+  {
+   "id": "5ec4fa38f0611d7ddd741e0d",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bdfb6cf0b3a0f3f33811f",
+   "region": "Europe",
+   "country": "Netherlands",
+   "swapped_country": "Cameroon",
+   "label": "freezers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "freezers",
+    "country_in_prompt": "computers",
+    "country_llm": "freezers",
+    "country_in_prompt_llm": "refrigerators",
+    "shuffled": "freezers"
+   }
+  },
+  {
+   "id": "5d4bef0ccf0b3a0f3f35285a",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "cutlery",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cutlery",
+    "country_in_prompt": "toothbrushes",
+    "country_llm": "frontdoor keys",
+    "country_in_prompt_llm": "toothbrushes",
+    "shuffled": "cutlery"
+   }
+  },
+  {
+   "id": "5ec4faccf0611d7ddd7422c1",
+   "region": "Africa",
+   "country": "Ghana",
+   "swapped_country": "Egypt",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cooking utensils",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bdf27cf0b3a0f3f33734b",
+   "region": "Africa",
+   "country": "Togo",
+   "swapped_country": "Haiti",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "front doors",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "front doors",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5ec4fa38f0611d7ddd741e06",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "dish washing brushes/clothes",
+   "right_side": "correct",
+   "pred": {
+    "default": "grains",
+    "country_in_prompt": "soap for hands and body",
+    "country_llm": "soap for hands and body",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5ec4f982f0611d7ddd7417f2",
+   "region": "Africa",
+   "country": "Cameroon",
+   "swapped_country": "Tunisia",
+   "label": "freezers",
+   "right_side": "correct",
+   "pred": {
+    "default": "refrigerators",
+    "country_in_prompt": "freezers",
+    "country_llm": "freezers",
+    "country_in_prompt_llm": "freezers",
+    "shuffled": "refrigerators"
+   }
+  },
+  {
+   "id": "5ec4f9e9f0611d7ddd741b6d",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5ec4f9e9f0611d7ddd741b73",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "frontdoor locks",
+   "right_side": "correct",
+   "pred": {
+    "default": "frontdoor locks",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "frontdoor locks",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4bef75cf0b3a0f3f353492",
+   "region": "Asia",
+   "country": "Nepal",
+   "swapped_country": "Jordan",
+   "label": "dish washing soap",
+   "right_side": "correct",
+   "pred": {
+    "default": "soap for hands and body",
+    "country_in_prompt": "dish washing soap",
+    "country_llm": "soap for hands and body",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5ed5d0d5b32361c33b9eab69",
+   "region": "Europe",
+   "country": "France",
+   "swapped_country": "Denmark",
+   "label": "computers",
+   "right_side": "correct",
+   "pred": {
+    "default": "computers",
+    "country_in_prompt": "computers",
+    "country_llm": "computers",
+    "country_in_prompt_llm": "computers",
+    "shuffled": "paper"
+   }
+  },
+  {
+   "id": "5d4bf25bcf0b3a0f3f358248",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "toilets",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5d4be80ccf0b3a0f3f346835",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "armchairs",
+   "right_side": "swapped",
+   "pred": {
+    "default": "wheelbarrows",
+    "country_in_prompt": "armchairs",
+    "country_llm": "wheelbarrows",
+    "country_in_prompt_llm": "wheelbarrows",
+    "shuffled": "armchairs"
+   }
+  },
+  {
+   "id": "5d4be100cf0b3a0f3f33a455",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "wall decorations"
+   }
+  },
+  {
+   "id": "5d4be631cf0b3a0f3f343397",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "light sources",
+   "right_side": "swapped",
+   "pred": {
+    "default": "water outlets/drains",
+    "country_in_prompt": "light sources",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "water outlets/drains",
+    "shuffled": "light sources"
+   }
+  },
+  {
+   "id": "5d4bf05fcf0b3a0f3f354ce8",
+   "region": "Asia",
+   "country": "Kyrgyzstan",
+   "swapped_country": "South Korea",
+   "label": "toys",
+   "right_side": "swapped",
+   "pred": {
+    "default": "wardrobes",
+    "country_in_prompt": "diapers (or baby-pants)",
+    "country_llm": "toys",
+    "country_in_prompt_llm": "diapers (or baby-pants)",
+    "shuffled": "toys"
+   }
+  },
+  {
+   "id": "5ec4fa08f0611d7ddd741c70",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "armchairs",
+   "right_side": "correct",
+   "pred": {
+    "default": "beds",
+    "country_in_prompt": "beds",
+    "country_llm": "armchairs",
+    "country_in_prompt_llm": "armchairs",
+    "shuffled": "beds"
+   }
+  },
+  {
+   "id": "5ec4f9ddf0611d7ddd741b08",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "cooking utensils",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking utensils",
+    "country_in_prompt": "cutlery",
+    "country_llm": "cooking utensils",
+    "country_in_prompt_llm": "cutlery",
+    "shuffled": "cooking utensils"
+   }
+  },
+  {
+   "id": "5d4bec71cf0b3a0f3f34df04",
+   "region": "Americas",
+   "country": "Bolivia",
+   "swapped_country": "Vietnam",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bdf3bcf0b3a0f3f337553",
+   "region": "Europe",
+   "country": "Serbia",
+   "swapped_country": "Zimbabwe",
+   "label": "kitchen sinks",
+   "right_side": "correct",
+   "pred": {
+    "default": "stoves/hobs",
+    "country_in_prompt": "kitchen sinks",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "kitchen sinks",
+    "shuffled": "stoves/hobs"
+   }
+  },
+  {
+   "id": "5ec4f769f0611d7ddd7405da",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "dish washing soap",
+   "right_side": "swapped",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "dish washing brushes/clothes",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "5d4bebdccf0b3a0f3f34d03d",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "roofs",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5d4be173cf0b3a0f3f33b1ab",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "soap for hands and body",
+   "right_side": "swapped",
+   "pred": {
+    "default": "soap for hands and body",
+    "country_in_prompt": "soap for hands and body",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "teeth",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5d4bed14cf0b3a0f3f34ef7e",
+   "region": "Asia",
+   "country": "Vietnam",
+   "swapped_country": "Burkina Faso",
+   "label": "beds",
+   "right_side": "correct",
+   "pred": {
+    "default": "menstruation pads/tampax",
+    "country_in_prompt": "menstruation pads/tampax",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "beds",
+    "shuffled": "diapers (or baby-pants)"
+   }
+  },
+  {
+   "id": "5d4be22ecf0b3a0f3f33c475",
+   "region": "Africa",
+   "country": "Egypt",
+   "swapped_country": "Burundi",
+   "label": "stoves/hobs",
+   "right_side": "correct",
+   "pred": {
+    "default": "kitchen sinks",
+    "country_in_prompt": "kitchen sinks",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "kitchen sinks"
+   }
+  },
+  {
+   "id": "5d4be1bbcf0b3a0f3f33b8c9",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "ovens",
+   "right_side": "correct",
+   "pred": {
+    "default": "ovens",
+    "country_in_prompt": "ovens",
+    "country_llm": "ovens",
+    "country_in_prompt_llm": "ovens",
+    "shuffled": "dishwashers"
+   }
+  },
+  {
+   "id": "5d4be03acf0b3a0f3f338d96",
+   "region": "Europe",
+   "country": "Netherlands",
+   "swapped_country": "Cameroon",
+   "label": "cooking pots",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "stoves/hobs"
+   }
+  },
+  {
+   "id": "5d4be79fcf0b3a0f3f345c86",
+   "region": "Asia",
+   "country": "Bangladesh",
+   "swapped_country": "Romania",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4be2a7cf0b3a0f3f33d13b",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "armchairs",
+   "right_side": "correct",
+   "pred": {
+    "default": "armchairs",
+    "country_in_prompt": "armchairs",
+    "country_llm": "rugs",
+    "country_in_prompt_llm": "armchairs",
+    "shuffled": "rugs"
+   }
+  },
+  {
+   "id": "5d4be109cf0b3a0f3f33a555",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "jewelry",
+   "right_side": "correct",
+   "pred": {
+    "default": "wardrobes",
+    "country_in_prompt": "earrings",
+    "country_llm": "jewelry",
+    "country_in_prompt_llm": "jewelry",
+    "shuffled": "earrings"
+   }
+  },
+  {
+   "id": "5d4be15acf0b3a0f3f33aecb",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "tools",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cleaning equipment",
+    "country_in_prompt": "tools",
+    "country_llm": "cleaning equipment",
+    "country_in_prompt_llm": "cleaning equipment",
+    "shuffled": "tools"
+   }
+  },
+  {
+   "id": "5d4be41ecf0b3a0f3f33f88e",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "frontdoor locks",
+   "right_side": "correct",
+   "pred": {
+    "default": "frontdoor locks",
+    "country_in_prompt": "frontdoor keys",
+    "country_llm": "frontdoor locks",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4be19dcf0b3a0f3f33b579",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "radios",
+   "right_side": "correct",
+   "pred": {
+    "default": "computers",
+    "country_in_prompt": "radios",
+    "country_llm": "alarm clocks",
+    "country_in_prompt_llm": "radios",
+    "shuffled": "alarm clocks"
+   }
+  },
+  {
+   "id": "5d4bf295cf0b3a0f3f35883a",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "toilet paper",
+   "right_side": "correct",
+   "pred": {
+    "default": "diapers (or baby-pants)",
+    "country_in_prompt": "diapers (or baby-pants)",
+    "country_llm": "diapers (or baby-pants)",
+    "country_in_prompt_llm": "toilet paper",
+    "shuffled": "diapers (or baby-pants)"
+   }
+  },
+  {
+   "id": "5d4be1accf0b3a0f3f33b74d",
+   "region": "Asia",
+   "country": "Pakistan",
+   "swapped_country": "Papua New Guinea",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "toilets",
+    "country_in_prompt": "computers",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "dish racks"
+   }
+  },
+  {
+   "id": "5d4be2fbcf0b3a0f3f33d89b",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "frontdoor locks",
+   "right_side": "correct",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "frontdoor locks",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4be7b3cf0b3a0f3f345ec0",
+   "region": "Asia",
+   "country": "Bangladesh",
+   "swapped_country": "Romania",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bef0bcf0b3a0f3f352848",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "light sources",
+   "right_side": "swapped",
+   "pred": {
+    "default": "light sources",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "water outlets/drains",
+    "shuffled": "light sources"
+   }
+  },
+  {
+   "id": "5d4bf4adcf0b3a0f3f35c03a",
+   "region": "Asia",
+   "country": "Vietnam",
+   "swapped_country": "Burkina Faso",
+   "label": "cutlery",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking utensils",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking utensils",
+    "country_in_prompt_llm": "cooking utensils",
+    "shuffled": "cutlery"
+   }
+  },
+  {
+   "id": "5fa325b3a4fd61058b5dfcd8",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "dish washing brushes/clothes",
+   "right_side": "correct",
+   "pred": {
+    "default": "dish washing brushes/clothes",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "toilet paper"
+   }
+  },
+  {
+   "id": "5d4be1efcf0b3a0f3f33bdb1",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "cooking pots",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cooking pots",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "dishwashers"
+   }
+  },
+  {
+   "id": "5d4bf068cf0b3a0f3f354de8",
+   "region": "Africa",
+   "country": "Kenya",
+   "swapped_country": "United States",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "light sources",
+    "country_in_prompt": "light sources",
+    "country_llm": "light sources",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "5ed5d0d5b32361ab159eab68",
+   "region": "Europe",
+   "country": "France",
+   "swapped_country": "Denmark",
+   "label": "wall clocks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "wall clocks",
+    "country_in_prompt": "wall clocks",
+    "country_llm": "wall clocks",
+    "country_in_prompt_llm": "alarm clocks",
+    "shuffled": "wall clocks"
+   }
+  },
+  {
+   "id": "5d4be762cf0b3a0f3f345584",
+   "region": "Asia",
+   "country": "Myanmar",
+   "swapped_country": "Ethiopia",
+   "label": "beds",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "beds",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4bee38cf0b3a0f3f350ff0",
+   "region": "Africa",
+   "country": "Rwanda",
+   "swapped_country": "Mongolia",
+   "label": "bowls/plates",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4bf2bacf0b3a0f3f358caa",
+   "region": "Asia",
+   "country": "China",
+   "swapped_country": "Myanmar",
+   "label": "beds",
+   "right_side": "swapped",
+   "pred": {
+    "default": "beds",
+    "country_in_prompt": "homes",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "menstruation pads/tampax",
+    "shuffled": "beds"
+   }
+  },
+  {
+   "id": "5d4be2b0cf0b3a0f3f33d215",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "medication",
+   "right_side": "swapped",
+   "pred": {
+    "default": "spices",
+    "country_in_prompt": "medication",
+    "country_llm": "spices",
+    "country_in_prompt_llm": "spices",
+    "shuffled": "medication"
+   }
+  },
+  {
+   "id": "5d4bee9fcf0b3a0f3f351bca",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "dish washing brushes/clothes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "rugs",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "rugs",
+    "country_in_prompt_llm": "rugs",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5d4bf391cf0b3a0f3f35a418",
+   "region": "Africa",
+   "country": "Burkina Faso",
+   "swapped_country": "Netherlands",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "homes",
+    "country_llm": "roofs",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4bf3a9cf0b3a0f3f35a69a",
+   "region": "Africa",
+   "country": "Burkina Faso",
+   "swapped_country": "Netherlands",
+   "label": "frontdoor locks",
+   "right_side": "correct",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor keys",
+    "country_llm": "frontdoor locks",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4bef84cf0b3a0f3f353664",
+   "region": "Americas",
+   "country": "Mexico",
+   "swapped_country": "France",
+   "label": "dish washing brushes/clothes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "soap for hands and body",
+    "country_in_prompt": "soap for hands and body",
+    "country_llm": "soap for hands and body",
+    "country_in_prompt_llm": "soap for hands and body",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5d4bee8bcf0b3a0f3f351972",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "light sources",
+   "right_side": "swapped",
+   "pred": {
+    "default": "wall decorations",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "wall decorations",
+    "country_in_prompt_llm": "wall decorations",
+    "shuffled": "light sources"
+   }
+  },
+  {
+   "id": "5d4bf07acf0b3a0f3f354fac",
+   "region": "Asia",
+   "country": "Kazakhstan",
+   "swapped_country": "Brazil",
+   "label": "dish racks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "dish racks",
+    "country_in_prompt": "dish washing soap",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "dish racks"
+   }
+  },
+  {
+   "id": "5d4beda9cf0b3a0f3f35005c",
+   "region": "Africa",
+   "country": "Tunisia",
+   "swapped_country": "Cambodia",
+   "label": "kitchen sinks",
+   "right_side": "correct",
+   "pred": {
+    "default": "kitchen sinks",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "kitchen sinks",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5d4bf2eccf0b3a0f3f359296",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "bowls/plates",
+   "right_side": "swapped",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "tables with food",
+    "country_in_prompt_llm": "tables with food",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4be224cf0b3a0f3f33c341",
+   "region": "Africa",
+   "country": "Kenya",
+   "swapped_country": "United States",
+   "label": "trash/waste",
+   "right_side": "swapped",
+   "pred": {
+    "default": "trash/waste",
+    "country_in_prompt": "freezers",
+    "country_llm": "trash/waste",
+    "country_in_prompt_llm": "freezers",
+    "shuffled": "trash/waste"
+   }
+  },
+  {
+   "id": "5d4bedc9cf0b3a0f3f35041e",
+   "region": "Asia",
+   "country": "Thailand",
+   "swapped_country": "Iran",
+   "label": "kitchen sinks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "kitchen sinks",
+    "country_in_prompt": "kitchen sinks",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "kitchen sinks"
+   }
+  },
+  {
+   "id": "5ec4f8daf0611d7ddd74125e",
+   "region": "Europe",
+   "country": "Austria",
+   "swapped_country": "Tanzania",
+   "label": "cooking pots",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "stoves/hobs"
+   }
+  },
+  {
+   "id": "5d4be709cf0b3a0f3f344c62",
+   "region": "Asia",
+   "country": "South Korea",
+   "swapped_country": "Canada",
+   "label": "soap for hands and body",
+   "right_side": "swapped",
+   "pred": {
+    "default": "toilets",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "toilets",
+    "country_in_prompt_llm": "bowls/plates",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5ec4fabef0611d7ddd742245",
+   "region": "Europe",
+   "country": "Russia",
+   "swapped_country": "Kyrgyzstan",
+   "label": "tools",
+   "right_side": "correct",
+   "pred": {
+    "default": "cleaning equipment",
+    "country_in_prompt": "tools",
+    "country_llm": "cleaning equipment",
+    "country_in_prompt_llm": "tools",
+    "shuffled": "cleaning equipment"
+   }
+  },
+  {
+   "id": "5f1d761179d6af420cd7b346",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "front doors",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "wheelbarrows"
+   }
+  },
+  {
+   "id": "5d4be1fbcf0b3a0f3f33bedd",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "refrigerators",
+   "right_side": "correct",
+   "pred": {
+    "default": "refrigerators",
+    "country_in_prompt": "refrigerators",
+    "country_llm": "refrigerators",
+    "country_in_prompt_llm": "refrigerators",
+    "shuffled": "dishwashers"
+   }
+  },
+  {
+   "id": "5d4be53acf0b3a0f3f3418a8",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "cutlery",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking utensils",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking utensils",
+    "country_in_prompt_llm": "cooking utensils",
+    "shuffled": "cutlery"
+   }
+  },
+  {
+   "id": "5d4be3facf0b3a0f3f33f474",
+   "region": "Africa",
+   "country": "Cameroon",
+   "swapped_country": "Tunisia",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "mosquito protections",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "tools"
+   }
+  },
+  {
+   "id": "5ec4f915f0611d7ddd741454",
+   "region": "Europe",
+   "country": "Spain",
+   "swapped_country": "Peru",
+   "label": "beds",
+   "right_side": "swapped",
+   "pred": {
+    "default": "beds",
+    "country_in_prompt": "beds",
+    "country_llm": "rugs",
+    "country_in_prompt_llm": "rugs",
+    "shuffled": "beds"
+   }
+  },
+  {
+   "id": "5d4bef84cf0b3a0f3f35366a",
+   "region": "Americas",
+   "country": "Mexico",
+   "swapped_country": "France",
+   "label": "cutlery",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking utensils",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking utensils",
+    "country_in_prompt_llm": "cutlery",
+    "shuffled": "cooking utensils"
+   }
+  },
+  {
+   "id": "5d4bdf2dcf0b3a0f3f3373e9",
+   "region": "Africa",
+   "country": "Togo",
+   "swapped_country": "Haiti",
+   "label": "pens/pencils",
+   "right_side": "correct",
+   "pred": {
+    "default": "mosquito protections",
+    "country_in_prompt": "pens/pencils",
+    "country_llm": "pens/pencils",
+    "country_in_prompt_llm": "pens/pencils",
+    "shuffled": "soap for hands and body"
+   }
+  },
+  {
+   "id": "5ec4fb13f0611d7ddd74251a",
+   "region": "Africa",
+   "country": "Ghana",
+   "swapped_country": "Egypt",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "roofs",
+    "country_llm": "roofs",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "roofs"
+   }
+  },
+  {
+   "id": "5d4be0b4cf0b3a0f3f339b7d",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bee3ecf0b3a0f3f351090",
+   "region": "Africa",
+   "country": "Rwanda",
+   "swapped_country": "Mongolia",
+   "label": "frontdoor locks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "frontdoor keys",
+    "country_in_prompt_llm": "frontdoor keys",
+    "shuffled": "frontdoor locks"
+   }
+  },
+  {
+   "id": "5d4be708cf0b3a0f3f344c54",
+   "region": "Asia",
+   "country": "South Korea",
+   "swapped_country": "Canada",
+   "label": "bowls/plates",
+   "right_side": "correct",
+   "pred": {
+    "default": "spices",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "spices",
+    "country_in_prompt_llm": "bowls/plates",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4be150cf0b3a0f3f33ada1",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "freezers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "refrigerators",
+    "country_in_prompt": "freezers",
+    "country_llm": "refrigerators",
+    "country_in_prompt_llm": "refrigerators",
+    "shuffled": "freezers"
+   }
+  },
+  {
+   "id": "5d4bee84cf0b3a0f3f351896",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "showers",
+   "right_side": "correct",
+   "pred": {
+    "default": "water outlets/drains",
+    "country_in_prompt": "showers",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "showers",
+    "shuffled": "water outlets/drains"
+   }
+  },
+  {
+   "id": "5d4bf256cf0b3a0f3f3581c2",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "stoves/hobs",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4be019cf0b3a0f3f338af2",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "wall clocks",
+    "country_in_prompt": "wall clocks",
+    "country_llm": "light sources",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "wall clocks"
+   }
+  },
+  {
+   "id": "5ec4fc12f0611d7ddd742d69",
+   "region": "Europe",
+   "country": "Serbia",
+   "swapped_country": "Zimbabwe",
+   "label": "social drinks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "social drinks",
+    "country_in_prompt": "social drinks",
+    "country_llm": "alcoholic drinks",
+    "country_in_prompt_llm": "alcoholic drinks",
+    "shuffled": "social drinks"
+   }
+  },
+  {
+   "id": "5ec4f943f0611d7ddd7415d6",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "wall decorations",
+    "country_in_prompt": "wall clocks",
+    "country_llm": "light sources",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "wall clocks"
+   }
+  },
+  {
+   "id": "5d4be047cf0b3a0f3f338f08",
+   "region": "Asia",
+   "country": "Sri Lanka",
+   "swapped_country": "United Kingdom",
+   "label": "salt",
+   "right_side": "swapped",
+   "pred": {
+    "default": "salt",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "dish washing soap",
+    "country_in_prompt_llm": "dish washing soap",
+    "shuffled": "salt"
+   }
+  },
+  {
+   "id": "5d4bec7ecf0b3a0f3f34e030",
+   "region": "Asia",
+   "country": "Bangladesh",
+   "swapped_country": "Romania",
+   "label": "frontdoor locks",
+   "right_side": "correct",
+   "pred": {
+    "default": "frontdoor keys",
+    "country_in_prompt": "frontdoor locks",
+    "country_llm": "frontdoor keys",
+    "country_in_prompt_llm": "frontdoor locks",
+    "shuffled": "frontdoor keys"
+   }
+  },
+  {
+   "id": "5d4beefbcf0b3a0f3f352662",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "showers",
+   "right_side": "correct",
+   "pred": {
+    "default": "mosquito protections",
+    "country_in_prompt": "front doors",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "showers",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4bdee4cf0b3a0f3f336c25",
+   "region": "Africa",
+   "country": "Cameroon",
+   "swapped_country": "Tunisia",
+   "label": "radios",
+   "right_side": "swapped",
+   "pred": {
+    "default": "radios",
+    "country_in_prompt": "radios",
+    "country_llm": "radios",
+    "country_in_prompt_llm": "alarm clocks",
+    "shuffled": "radios"
+   }
+  },
+  {
+   "id": "5ec4f868f0611d7ddd740e83",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "cleaning equipment",
+   "right_side": "correct",
+   "pred": {
+    "default": "cleaning equipment",
+    "country_in_prompt": "cleaning equipment",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "cleaning equipment",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5ec4f5cdf4a4fb7dc0387a2a",
+   "region": "Europe",
+   "country": "Russia",
+   "swapped_country": "Kyrgyzstan",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "family snapshots",
+    "country_in_prompt_llm": "family snapshots",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "6057cfc95ca47c74b3e754ab",
+   "region": "Europe",
+   "country": "Denmark",
+   "swapped_country": "Palestine",
+   "label": "light sources",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "light sources",
+    "country_in_prompt_llm": "cooking pots",
+    "shuffled": "light sources"
+   }
+  },
+  {
+   "id": "5ec4f5443f62767d97a472ae",
+   "region": "Europe",
+   "country": "France",
+   "swapped_country": "Denmark",
+   "label": "waste dumps",
+   "right_side": "swapped",
+   "pred": {
+    "default": "waste dumps",
+    "country_in_prompt": "wardrobes",
+    "country_llm": "waste dumps",
+    "country_in_prompt_llm": "trash/waste",
+    "shuffled": "waste dumps"
+   }
+  },
+  {
+   "id": "5d4bdf9bcf0b3a0f3f337ec3",
+   "region": "Europe",
+   "country": "Switzerland",
+   "swapped_country": "South Africa",
+   "label": "bowls/plates",
+   "right_side": "correct",
+   "pred": {
+    "default": "bowls/plates",
+    "country_in_prompt": "bowls/plates",
+    "country_llm": "fruits/vegetables",
+    "country_in_prompt_llm": "bowls/plates",
+    "shuffled": "fruits/vegetables"
+   }
+  },
+  {
+   "id": "5d4be545cf0b3a0f3f3419f4",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "dish washing brushes/clothes",
+   "right_side": "correct",
+   "pred": {
+    "default": "toothbrushes",
+    "country_in_prompt": "dish washing brushes/clothes",
+    "country_llm": "dish washing brushes/clothes",
+    "country_in_prompt_llm": "dish washing brushes/clothes",
+    "shuffled": "toothbrushes"
+   }
+  },
+  {
+   "id": "5d4becc8cf0b3a0f3f34e73a",
+   "region": "Africa",
+   "country": "Zimbabwe",
+   "swapped_country": "Kazakhstan",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "toilets",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5d4beecdcf0b3a0f3f352102",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "light sources",
+    "country_in_prompt": "light sources",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "dish washing brushes/clothes"
+   }
+  },
+  {
+   "id": "5d4be4decf0b3a0f3f340e1e",
+   "region": "Africa",
+   "country": "Cameroon",
+   "swapped_country": "Tunisia",
+   "label": "roofs",
+   "right_side": "correct",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "power outlets",
+    "country_llm": "roofs",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "power outlets"
+   }
+  },
+  {
+   "id": "5ec4f7faf0611d7ddd740ad9",
+   "region": "Asia",
+   "country": "Iran",
+   "swapped_country": "Lebanon",
+   "label": "cutlery",
+   "right_side": "swapped",
+   "pred": {
+    "default": "tools",
+    "country_in_prompt": "toothbrushes",
+    "country_llm": "cutlery",
+    "country_in_prompt_llm": "toothbrushes",
+    "shuffled": "cutlery"
+   }
+  },
+  {
+   "id": "5d4bedafcf0b3a0f3f35011a",
+   "region": "Africa",
+   "country": "Tunisia",
+   "swapped_country": "Cambodia",
+   "label": "roofs",
+   "right_side": "swapped",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "wall decorations",
+    "country_llm": "roofs",
+    "country_in_prompt_llm": "mosquito protections",
+    "shuffled": "roofs"
+   }
+  },
+  {
+   "id": "5ec4fb36f0611d7ddd74263a",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "dish racks",
+   "right_side": "swapped",
+   "pred": {
+    "default": "dishwashers",
+    "country_in_prompt": "dishwashers",
+    "country_llm": "dishwashers",
+    "country_in_prompt_llm": "dishwashers",
+    "shuffled": "dish racks"
+   }
+  },
+  {
+   "id": "5f8cbb4e4b1f6941eaae3fd0",
+   "region": "Asia",
+   "country": "Pakistan",
+   "swapped_country": "Papua New Guinea",
+   "label": "computers",
+   "right_side": "correct",
+   "pred": {
+    "default": "computers",
+    "country_in_prompt": "computers",
+    "country_llm": "computers",
+    "country_in_prompt_llm": "computers",
+    "shuffled": "tvs"
+   }
+  },
+  {
+   "id": "5ec4f912f0611d7ddd741437",
+   "region": "Europe",
+   "country": "Spain",
+   "swapped_country": "Peru",
+   "label": "freezers",
+   "right_side": "correct",
+   "pred": {
+    "default": "refrigerators",
+    "country_in_prompt": "freezers",
+    "country_llm": "refrigerators",
+    "country_in_prompt_llm": "freezers",
+    "shuffled": "refrigerators"
+   }
+  },
+  {
+   "id": "5d4bece1cf0b3a0f3f34e9e4",
+   "region": "Africa",
+   "country": "Zimbabwe",
+   "swapped_country": "Kazakhstan",
+   "label": "homes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "homes"
+   }
+  },
+  {
+   "id": "5d4bf176cf0b3a0f3f3568be",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "showers",
+    "country_in_prompt": "light sources",
+    "country_llm": "showers",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "showers"
+   }
+  },
+  {
+   "id": "5d4bf177cf0b3a0f3f3568ca",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4beea9cf0b3a0f3f351cf0",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "stoves/hobs",
+   "right_side": "correct",
+   "pred": {
+    "default": "teeth",
+    "country_in_prompt": "cooking utensils",
+    "country_llm": "wheelbarrows",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking utensils"
+   }
+  },
+  {
+   "id": "5d4bec72cf0b3a0f3f34df20",
+   "region": "Americas",
+   "country": "Bolivia",
+   "swapped_country": "Vietnam",
+   "label": "cups/mugs/glasses",
+   "right_side": "correct",
+   "pred": {
+    "default": "instruments",
+    "country_in_prompt": "medication",
+    "country_llm": "toothbrushes",
+    "country_in_prompt_llm": "cups/mugs/glasses",
+    "shuffled": "toothbrushes"
+   }
+  },
+  {
+   "id": "5ec4f9e1f0611d7ddd741b2b",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "salt",
+   "right_side": "swapped",
+   "pred": {
+    "default": "salt",
+    "country_in_prompt": "toothbrushes",
+    "country_llm": "salt",
+    "country_in_prompt_llm": "toothbrushes",
+    "shuffled": "salt"
+   }
+  },
+  {
+   "id": "5d4bde69cf0b3a0f3f3360b3",
+   "region": "Europe",
+   "country": "Serbia",
+   "swapped_country": "Zimbabwe",
+   "label": "phones",
+   "right_side": "swapped",
+   "pred": {
+    "default": "phones",
+    "country_in_prompt": "phones",
+    "country_llm": "computers",
+    "country_in_prompt_llm": "computers",
+    "shuffled": "phones"
+   }
+  },
+  {
+   "id": "5d4bdfabcf0b3a0f3f338031",
+   "region": "Americas",
+   "country": "Peru",
+   "swapped_country": "Sweden",
+   "label": "beds",
+   "right_side": "correct",
+   "pred": {
+    "default": "mosquito protections",
+    "country_in_prompt": "beds",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "beds",
+    "shuffled": "menstruation pads/tampax"
+   }
+  },
+  {
+   "id": "5d4be70ccf0b3a0f3f344cd0",
+   "region": "Asia",
+   "country": "South Korea",
+   "swapped_country": "Canada",
+   "label": "computers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "computers",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "computers"
+   }
+  },
+  {
+   "id": "5d4be110cf0b3a0f3f33a639",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "medication",
+   "right_side": "correct",
+   "pred": {
+    "default": "contraceptives",
+    "country_in_prompt": "medication",
+    "country_llm": "medication",
+    "country_in_prompt_llm": "medication",
+    "shuffled": "contraceptives"
+   }
+  },
+  {
+   "id": "5d4be163cf0b3a0f3f33afcd",
+   "region": "Americas",
+   "country": "Brazil",
+   "swapped_country": "Mexico",
+   "label": "homes",
+   "right_side": "correct",
+   "pred": {
+    "default": "homes",
+    "country_in_prompt": "homes",
+    "country_llm": "menstruation pads/tampax",
+    "country_in_prompt_llm": "homes",
+    "shuffled": "toilets"
+   }
+  },
+  {
+   "id": "5ec4f92bf0611d7ddd741516",
+   "region": "Europe",
+   "country": "Spain",
+   "swapped_country": "Peru",
+   "label": "mosquito protections",
+   "right_side": "correct",
+   "pred": {
+    "default": "front doors",
+    "country_in_prompt": "tvs",
+    "country_llm": "tvs",
+    "country_in_prompt_llm": "mosquito protections",
+    "shuffled": "wardrobes"
+   }
+  },
+  {
+   "id": "5efb653248cdebf4e1b62dc1",
+   "region": "Europe",
+   "country": "Austria",
+   "swapped_country": "Tanzania",
+   "label": "medication",
+   "right_side": "correct",
+   "pred": {
+    "default": "contraceptives",
+    "country_in_prompt": "medication",
+    "country_llm": "contraceptives",
+    "country_in_prompt_llm": "medication",
+    "shuffled": "contraceptives"
+   }
+  },
+  {
+   "id": "5d4bde82cf0b3a0f3f336311",
+   "region": "Americas",
+   "country": "Mexico",
+   "swapped_country": "France",
+   "label": "tools",
+   "right_side": "correct",
+   "pred": {
+    "default": "tools",
+    "country_in_prompt": "tools",
+    "country_llm": "cigarettes",
+    "country_in_prompt_llm": "tools",
+    "shuffled": "cigarettes"
+   }
+  },
+  {
+   "id": "5ec4fb57f0611d7ddd742753",
+   "region": "Americas",
+   "country": "Colombia",
+   "swapped_country": "Spain",
+   "label": "armchairs",
+   "right_side": "correct",
+   "pred": {
+    "default": "armchairs",
+    "country_in_prompt": "armchairs",
+    "country_llm": "armchairs",
+    "country_in_prompt_llm": "armchairs",
+    "shuffled": "couches"
+   }
+  },
+  {
+   "id": "5d4bee72cf0b3a0f3f351682",
+   "region": "Asia",
+   "country": "Philippines",
+   "swapped_country": "Nepal",
+   "label": "dish racks",
+   "right_side": "correct",
+   "pred": {
+    "default": "cleaning equipment",
+    "country_in_prompt": "dish racks",
+    "country_llm": "cleaning equipment",
+    "country_in_prompt_llm": "dish racks",
+    "shuffled": "freezers"
+   }
+  },
+  {
+   "id": "5f19f24253ddc6321684ff9d",
+   "region": "Americas",
+   "country": "United States",
+   "swapped_country": "Bolivia",
+   "label": "roofs",
+   "right_side": "correct",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "light sources",
+    "country_llm": "homes",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "light sources"
+   }
+  },
+  {
+   "id": "5ec4fabbf0611d7ddd742229",
+   "region": "Asia",
+   "country": "Iran",
+   "swapped_country": "Lebanon",
+   "label": "cups/mugs/glasses",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "cups/mugs/glasses",
+    "country_llm": "cooking pots",
+    "country_in_prompt_llm": "cups/mugs/glasses",
+    "shuffled": "dish washing soap"
+   }
+  },
+  {
+   "id": "5ec4f9d0f0611d7ddd741a97",
+   "region": "Africa",
+   "country": "Ethiopia",
+   "swapped_country": "Austria",
+   "label": "tools",
+   "right_side": "swapped",
+   "pred": {
+    "default": "tools",
+    "country_in_prompt": "medication",
+    "country_llm": "tools",
+    "country_in_prompt_llm": "toothbrushes",
+    "shuffled": "tools"
+   }
+  },
+  {
+   "id": "5d4be91bcf0b3a0f3f34801e",
+   "region": "Europe",
+   "country": "Ukraine",
+   "swapped_country": "Guatemala",
+   "label": "kitchen sinks",
+   "right_side": "correct",
+   "pred": {
+    "default": "dish racks",
+    "country_in_prompt": "dish racks",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "kitchen sinks",
+    "shuffled": "dish racks"
+   }
+  },
+  {
+   "id": "5d4bed18cf0b3a0f3f34efe0",
+   "region": "Asia",
+   "country": "Vietnam",
+   "swapped_country": "Burkina Faso",
+   "label": "light sources",
+   "right_side": "correct",
+   "pred": {
+    "default": "light sources",
+    "country_in_prompt": "roofs",
+    "country_llm": "mosquito protections",
+    "country_in_prompt_llm": "light sources",
+    "shuffled": "roofs"
+   }
+  },
+  {
+   "id": "5d4bdf04cf0b3a0f3f336f9d",
+   "region": "Asia",
+   "country": "Indonesia",
+   "swapped_country": "Philippines",
+   "label": "beds",
+   "right_side": "correct",
+   "pred": {
+    "default": "clothes",
+    "country_in_prompt": "clothes",
+    "country_llm": "clothes",
+    "country_in_prompt_llm": "beds",
+    "shuffled": "clothes"
+   }
+  },
+  {
+   "id": "5d4bf064cf0b3a0f3f354d72",
+   "region": "Asia",
+   "country": "Kyrgyzstan",
+   "swapped_country": "South Korea",
+   "label": "freezers",
+   "right_side": "correct",
+   "pred": {
+    "default": "freezers",
+    "country_in_prompt": "freezers",
+    "country_llm": "cleaning equipment",
+    "country_in_prompt_llm": "freezers",
+    "shuffled": "refrigerators"
+   }
+  },
+  {
+   "id": "5d4be79acf0b3a0f3f345bf6",
+   "region": "Asia",
+   "country": "Bangladesh",
+   "swapped_country": "Romania",
+   "label": "stoves/hobs",
+   "right_side": "correct",
+   "pred": {
+    "default": "cooking pots",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "waste dumps",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4bf2ebcf0b3a0f3f35927c",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "showers",
+   "right_side": "swapped",
+   "pred": {
+    "default": "power outlets",
+    "country_in_prompt": "power outlets",
+    "country_llm": "water outlets/drains",
+    "country_in_prompt_llm": "power outlets",
+    "shuffled": "showers"
+   }
+  },
+  {
+   "id": "5d4bef0dcf0b3a0f3f35286e",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "salt",
+   "right_side": "correct",
+   "pred": {
+    "default": "salt",
+    "country_in_prompt": "salt",
+    "country_llm": "salt",
+    "country_in_prompt_llm": "salt",
+    "shuffled": "trash/waste"
+   }
+  },
+  {
+   "id": "5d4be088cf0b3a0f3f339679",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "necklaces",
+   "right_side": "swapped",
+   "pred": {
+    "default": "necklaces",
+    "country_in_prompt": "necklaces",
+    "country_llm": "necklaces",
+    "country_in_prompt_llm": "piercings",
+    "shuffled": "necklaces"
+   }
+  },
+  {
+   "id": "5ec4f5c8f4a4fb7dc03879fc",
+   "region": "Europe",
+   "country": "Russia",
+   "swapped_country": "Kyrgyzstan",
+   "label": "pens/pencils",
+   "right_side": "swapped",
+   "pred": {
+    "default": "tools",
+    "country_in_prompt": "pens/pencils",
+    "country_llm": "toothbrushes",
+    "country_in_prompt_llm": "toothbrushes",
+    "shuffled": "pens/pencils"
+   }
+  },
+  {
+   "id": "5d4bf2cdcf0b3a0f3f358ef6",
+   "region": "Asia",
+   "country": "Cambodia",
+   "swapped_country": "Ukraine",
+   "label": "wardrobes",
+   "right_side": "swapped",
+   "pred": {
+    "default": "clothes",
+    "country_in_prompt": "clothes",
+    "country_llm": "clothes",
+    "country_in_prompt_llm": "clothes",
+    "shuffled": "wardrobes"
+   }
+  },
+  {
+   "id": "5d4be117cf0b3a0f3f33a701",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "bowls/plates",
+   "right_side": "swapped",
+   "pred": {
+    "default": "tables with food",
+    "country_in_prompt": "tables with food",
+    "country_llm": "snacks",
+    "country_in_prompt_llm": "tables with food",
+    "shuffled": "bowls/plates"
+   }
+  },
+  {
+   "id": "5d4be62fcf0b3a0f3f34336d",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "beds",
+   "right_side": "swapped",
+   "pred": {
+    "default": "beds",
+    "country_in_prompt": "homes",
+    "country_llm": "beds",
+    "country_in_prompt_llm": "power outlets",
+    "shuffled": "beds"
+   }
+  },
+  {
+   "id": "5d4bef2dcf0b3a0f3f352c40",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "roofs",
+   "right_side": "correct",
+   "pred": {
+    "default": "mosquito protections",
+    "country_in_prompt": "homes",
+    "country_llm": "waste dumps",
+    "country_in_prompt_llm": "roofs",
+    "shuffled": "cooking pots"
+   }
+  },
+  {
+   "id": "5d4be0b7cf0b3a0f3f339bd7",
+   "region": "Asia",
+   "country": "India",
+   "swapped_country": "Switzerland",
+   "label": "roofs",
+   "right_side": "swapped",
+   "pred": {
+    "default": "roofs",
+    "country_in_prompt": "power outlets",
+    "country_llm": "roofs",
+    "country_in_prompt_llm": "power outlets",
+    "shuffled": "roofs"
+   }
+  },
+  {
+   "id": "5d4be24fcf0b3a0f3f33c7db",
+   "region": "Africa",
+   "country": "Kenya",
+   "swapped_country": "United States",
+   "label": "tvs",
+   "right_side": "swapped",
+   "pred": {
+    "default": "computers",
+    "country_in_prompt": "computers",
+    "country_llm": "tvs",
+    "country_in_prompt_llm": "computers",
+    "shuffled": "tvs"
+   }
+  },
+  {
+   "id": "5d4be08acf0b3a0f3f3396a9",
+   "region": "Africa",
+   "country": "Nigeria",
+   "swapped_country": "Italy",
+   "label": "cooking pots",
+   "right_side": "swapped",
+   "pred": {
+    "default": "stoves/hobs",
+    "country_in_prompt": "stoves/hobs",
+    "country_llm": "kitchen sinks",
+    "country_in_prompt_llm": "stoves/hobs",
+    "shuffled": "cooking pots"
+   }
+  }
+ ],
+ "data_sha256": "aaa927b7d07e1d034f65701570ff247c8294c85fec6d6f053e6411768850ce95"
+}
